@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup form using Model form</title>
+</head>
+<body>
+    <h2>Sign up</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Signup">
+    </form>
+
+    {% if account_created %}
+        <p>Account created successfully</p>
+    {% endif %}
+
+    <div>
+        <h2>All Users</h2>
+        {% if users %}
+        {% for user in users %}
+        <p>{{user.username}}</p>
+        <a href="{% url 'edit' user.id %}">Edit</a>
+        <a href="{% url 'delete' user.id %}">Delete</a>
+        {% endfor %}
+        {% endif %}
+    </div>
+</body>
+</html>

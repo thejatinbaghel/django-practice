@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}
+Menu items Page
+{% endblock %}
+
+{% block css %}
+h1{
+    color: black
+}
+{% endblock %}
+
+{% block content %}
+<h1>This is our Menu items Page.</h1>
+<table>
+    {% for item in items %}
+    <tr>
+        <td><a href="{% url 'menuitems2' item=item.name %}">{{item.name}}</a></td>
+        <td>{{item.price}}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

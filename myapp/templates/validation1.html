@@ -1,0 +1,73 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Form</title>
+</head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if submitted_details %}
+    <h2>Submitted data:</h2>
+    <ul>
+        {% for key, value in submitted_details.items %}
+        <li>{{key}}: {{value}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation</title>
+</head>
+<body>
+    <h1>Input Form</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Name Field -->
+        <label for="id_name">Name:</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+            <div style="color:red;">{{ form.name.errors }}</div>
+        {% endif %}
+        <br><br>
+
+        <!-- Email Field -->
+        <label for="id_email">Email:</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+            <div style="color:red;">{{ form.email.errors }}</div>
+        {% endif %}
+        <br><br>
+
+        <!-- Password Field -->
+        <label for="id_password">Password:</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+            <div style="color:red;">{{ form.password.errors }}</div>
+        {% endif %}
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if submitted_details %}
+        <h2>Submitted Data:</h2>
+        <p>Name: {{ submitted_details.name }}</p>
+        <p>Email: {{ submitted_details.email }}</p>
+        <p>Password: {{ submitted_details.password }}</p>
+    {% endif %}
+</body>
+</html>

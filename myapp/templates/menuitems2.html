@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}
+Menu items Page
+{% endblock %}
+
+{% block css %}
+h1{
+    color: black
+}
+{% endblock %}
+
+{% block content %}
+<h1>This is our Menu items Page.</h1>
+<table>
+    {% if item %}
+    <tr>
+        <td>{{item.details}}</td>
+    </tr>
+    {% endif %}
+</table>
+{% endblock %}

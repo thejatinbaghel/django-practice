@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Form</title>
+</head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="username">
+            Username: <input type="text" name="username" id="username" required>
+        </label>
+        <label for="email">
+            Email: <input type="email" name="email" id="email" required>
+        </label>
+        <label for="password">
+            Password: <input type="password" name="password" id="password" required>
+        </label>
+        <input type="submit" value="Signup">
+    </form>
+
+    {% if account_created %}
+    <p>Account created successfully</p>
+    {% endif %}
+</body>
+</html>
